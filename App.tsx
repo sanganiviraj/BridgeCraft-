@@ -1,21 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import ConnectScreen from './src/screens/agentWatch/ConnectScreen';
 import AgentWatchScreen from './src/screens/agentWatch/AgentWatchScreen';
 
 const STORAGE_KEY = 'agentwatch_bridge_url';
 
-const App = () => {
+const App: React.FC = () => {
   const [bridgeUrl, setBridgeUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY).then(_saved => {
-      setLoading(false);
+  // Restore last connection on mount
+  React.useEffect(() => {
+    AsyncStorage.getItem(STORAGE_KEY).then(saved => {
+      if (saved) setBridgeUrl(saved);
     });
   }, []);
-
-  if (loading) return null;
 
   if (!bridgeUrl) {
     return <ConnectScreen onConnect={setBridgeUrl} />;
