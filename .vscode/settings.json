@@ -1,0 +1,15 @@
+{
+  "modelcontextprotocol.mcpServers": {
+    "agentwatch": {
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/src/services/agentWatch/mcp/index.js"
+      ],
+      "env": {
+        "BRIDGE_URL": "http://localhost:3001",
+        "WORKSPACE_PATH": "${workspaceFolder}"
+      }
+    }
+  },
+  "java.compile.nullAnalysis.mode": "disabled"
+}

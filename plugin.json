@@ -1,0 +1,12 @@
+{
+  "name": "AgentWatch",
+  "mcpServers": {
+    "agentwatch": {
+      "command": "node",
+      "args": ["src/services/agentwatch/mcp/index.js"],
+      "env": {
+        "BRIDGE_URL": "http://localhost:3001"
+      }
+    }
+  }
+}
